@@ -1,0 +1,12 @@
+{"timestamp":"2026-12-30T14:21:03.681Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:21:04.781Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.stop","message":"Raw Input helper stopped"}
+{"timestamp":"2026-12-30T14:31:33.006Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:31:43.100Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.stop","message":"Raw Input helper stopped"}
+{"timestamp":"2026-12-30T14:32:05.600Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:32:09.287Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.stop","message":"Raw Input helper stopped"}
+{"timestamp":"2026-12-30T14:32:09.393Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:34:05.795Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:34:15.790Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.stop","message":"Raw Input helper stopped"}
+{"timestamp":"2026-12-30T14:34:15.909Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:34:48.098Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.start","message":"Raw Input sink running on THREAD_PRIORITY_TIME_CRITICAL thread"}
+{"timestamp":"2026-12-30T14:35:02.461Z","source":"OpenWarp.InputHelper","level":"info","action":"helper.stop","message":"Raw Input helper stopped"}

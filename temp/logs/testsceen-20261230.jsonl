@@ -1,0 +1,35 @@
+{"timestamp":"2026-12-30T14:23:23.290Z","source":"OpenWarp.TestScene","level":"info","action":"d3d.init","message":"device+swapchain created msaa=1 swapEffect=FLIP_DISCARD"}
+{"timestamp":"2026-12-30T14:23:23.301Z","source":"OpenWarp.TestScene","level":"info","action":"scene.start","message":"TestScene initialized"}
+{"timestamp":"2026-12-30T14:23:23.303Z","source":"OpenWarp.TestScene","level":"info","action":"scene.run","message":"entering main loop"}
+{"timestamp":"2026-12-30T14:23:23.928Z","source":"OpenWarp.TestScene","level":"info","action":"scene.exit","message":"frames=30"}
+{"timestamp":"2026-12-30T14:32:05.802Z","source":"OpenWarp.TestScene","level":"info","action":"d3d.init","message":"device+swapchain created msaa=1 swapEffect=FLIP_DISCARD"}
+{"timestamp":"2026-12-30T14:32:05.814Z","source":"OpenWarp.TestScene","level":"info","action":"scene.start","message":"TestScene initialized"}
+{"timestamp":"2026-12-30T14:32:05.816Z","source":"OpenWarp.TestScene","level":"info","action":"scene.run","message":"entering main loop"}
+{"timestamp":"2026-12-30T14:32:06.440Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F9: cursor forced visible (auto-pause test)"}
+{"timestamp":"2026-12-30T14:32:06.709Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F9: cursor auto-hidden"}
+{"timestamp":"2026-12-30T14:32:06.883Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F8: look/warp target OFF"}
+{"timestamp":"2026-12-30T14:32:07.137Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F8: look/warp target ON"}
+{"timestamp":"2026-12-30T14:32:08.847Z","source":"OpenWarp.TestScene","level":"info","action":"swapchain.resize","message":"ResizeBuffers to 1097x613"}
+{"timestamp":"2026-12-30T14:32:10.014Z","source":"OpenWarp.TestScene","level":"info","action":"scene.exit","message":"frames=193"}
+{"timestamp":"2026-12-30T14:34:05.976Z","source":"OpenWarp.TestScene","level":"info","action":"d3d.init","message":"device+swapchain created msaa=1 swapEffect=FLIP_DISCARD"}
+{"timestamp":"2026-12-30T14:34:05.986Z","source":"OpenWarp.TestScene","level":"info","action":"scene.start","message":"TestScene initialized"}
+{"timestamp":"2026-12-30T14:34:05.989Z","source":"OpenWarp.TestScene","level":"info","action":"scene.run","message":"entering main loop"}
+{"timestamp":"2026-12-30T14:34:06.602Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F9: cursor forced visible (auto-pause test)"}
+{"timestamp":"2026-12-30T14:34:06.856Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F9: cursor auto-hidden"}
+{"timestamp":"2026-12-30T14:34:10.038Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F8: look/warp target OFF"}
+{"timestamp":"2026-12-30T14:34:10.307Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F8: look/warp target ON"}
+{"timestamp":"2026-12-30T14:34:13.503Z","source":"OpenWarp.TestScene","level":"info","action":"swapchain.resize","message":"ResizeBuffers to 1097x613"}
+{"timestamp":"2026-12-30T14:34:20.275Z","source":"OpenWarp.TestScene","level":"info","action":"scene.exit","message":"frames=671"}
+{"timestamp":"2026-12-30T14:34:58.850Z","source":"OpenWarp.TestScene","level":"info","action":"d3d.init","message":"device+swapchain created msaa=1 swapEffect=FLIP_DISCARD"}
+{"timestamp":"2026-12-30T14:34:58.861Z","source":"OpenWarp.TestScene","level":"info","action":"scene.start","message":"TestScene initialized"}
+{"timestamp":"2026-12-30T14:34:58.864Z","source":"OpenWarp.TestScene","level":"info","action":"scene.run","message":"entering main loop"}
+{"timestamp":"2026-12-30T14:34:58.987Z","source":"OpenWarp.TestScene","level":"info","action":"cursor.visibility","message":"hidden ShowCursor count=-1"}
+{"timestamp":"2026-12-30T14:34:59.487Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F9: cursor forced visible (auto-pause test)"}
+{"timestamp":"2026-12-30T14:34:59.490Z","source":"OpenWarp.TestScene","level":"info","action":"cursor.visibility","message":"shown ShowCursor count=0"}
+{"timestamp":"2026-12-30T14:34:59.754Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F9: cursor auto-hidden"}
+{"timestamp":"2026-12-30T14:34:59.757Z","source":"OpenWarp.TestScene","level":"info","action":"cursor.visibility","message":"hidden ShowCursor count=-1"}
+{"timestamp":"2026-12-30T14:35:01.905Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F8: look/warp target OFF"}
+{"timestamp":"2026-12-30T14:35:01.909Z","source":"OpenWarp.TestScene","level":"info","action":"cursor.visibility","message":"shown ShowCursor count=0"}
+{"timestamp":"2026-12-30T14:35:02.190Z","source":"OpenWarp.TestScene","level":"info","action":"input.hotkey","message":"F8: look/warp target ON"}
+{"timestamp":"2026-12-30T14:35:02.193Z","source":"OpenWarp.TestScene","level":"info","action":"cursor.visibility","message":"hidden ShowCursor count=-1"}
+{"timestamp":"2026-12-30T14:35:02.415Z","source":"OpenWarp.TestScene","level":"info","action":"scene.exit","message":"frames=162"}
