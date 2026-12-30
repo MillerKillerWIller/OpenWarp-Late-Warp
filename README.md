@@ -1,4 +1,7 @@
-GERMAN
+========
+GE
+========
+
 
 OpenWarp Late-Warp ist ein experimentelles, kostenloses Open-Source-Windows-Tool für ausgewählte Offline-Singleplayer-Spiele, das das Prinzip von Late-Stage Reprojection (inspiriert von NVIDIAs Frame Warp / Reflex 2) ohne Engine-Zugriff als 2D-Post-Processing-Ansatz umsetzt. Unmittelbar vor der Bildausgabe (Present1 / ResizeBuffers) wird die aktuelle Mausbewegung aus einem externen Helferprozess ausgewertet und das fertig gerenderte Frame per GPU-Shader gegen die Bewegungsrichtung verschoben, um das Nachziehen der Kamera subjektiv zu verringern.
 
@@ -18,8 +21,10 @@ Test-First-Vorgehen: Zuerst eine eigene D3D11-Testszene mit Maus-Kamera und FPS-
 Grenzen & Einsatzbereich
 Kein Ersatz für natives Frame Warp: Ohne Depth-Buffer, Motion-Vektoren und getrennte UI-Pässe verschiebt Stufe 1 das gesamte Bild inklusive HUD und Fadenkreuz und erzeugt bei schnellen Schwenks Rand- oder Disocclusion-Artefakte.
 
+========
+EN
+========
 
-ENGLISCH
 
 OpenWarp Late-Warp is an experimental, free, open-source Windows tool designed for select offline single-player games. It implements the principle of "late-stage reprojection"—inspired by NVIDIA’s Frame Warp/Reflex 2—as a 2D post-processing technique that functions without requiring access to the game engine. Immediately before the final frame output (via `Present1` or `ResizeBuffers`), the tool processes current mouse movement—captured by an external helper process—and uses a GPU shader to shift the rendered frame in the direction opposite to the movement, thereby subjectively reducing perceived camera lag.
 
