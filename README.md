@@ -1,49 +1,133 @@
-========
-DE
-========
+# OpenWarp — Late-Stage Reprojection Tool für Windows
 
+> **Experimentelles 2D-Post-Processing Reprojection System** für Offline-Singleplayer-Spiele.
+> Inspiriert von **NVIDIA Reflex 2 Frame Warp** — lokal, kostenlos, Open Source.
 
-OpenWarp Late-Warp ist ein experimentelles, kostenloses Open-Source-Windows-Tool für ausgewählte Offline-Singleplayer-Spiele, das das Prinzip von Late-Stage Reprojection (inspiriert von NVIDIAs Frame Warp / Reflex 2) ohne Engine-Zugriff als 2D-Post-Processing-Ansatz umsetzt. Unmittelbar vor der Bildausgabe (Present1 / ResizeBuffers) wird die aktuelle Mausbewegung aus einem externen Helferprozess ausgewertet und das fertig gerenderte Frame per GPU-Shader gegen die Bewegungsrichtung verschoben, um das Nachziehen der Kamera subjektiv zu verringern.
+## 🎯 Ziel
 
-Architektur & Kernkomponenten
-Hybrid-Aufbau: Steuerung, Profile und Kalibrierung laufen über eine VB.NET-GUI (.NET 10 WinForms), während Hooks, Shader und Timing in schlankem C++20 (MSVC x64) ohne GC-Stutter im Render-Pfad arbeiten.
+Unmittelbar vor `Present` / `vkQueuePresentKHR` wird das aktuelle **Maus-Raw-Input-Delta** ausgelesen und das fertig gerenderte Bild per **GPU-Shader** um wenige Pixel verschoben, um die **wahrgenommene Kameradrehungs-Latenz** zu verringern.
 
-Ausgelagertes Raw Input: Ein separater Helferprozess (OpenWarp.InputHelper.exe) erfasst RIDEV_INPUTSINK auf einem THREAD_PRIORITY_TIME_CRITICAL-Thread und schreibt QPC-gestempelte Deltas in einen Shared-Memory-Ringpuffer.
+## ⚠️ Wichtige Hinweise
 
-Binärsicherer IPC-Kanal: Seqlock-geschütztes Shared Memory mit natürlichem Alignment, Versionsfeld, FrameId sowie static_assert-Prüfungen für sizeof und offsetof.
+- **Nur Offline-Singleplayer-Spiele!** Keine Multiplayer/Anti-Cheat-Spiele.
+- **Experimentell** — kann Artefakte erzeugen (HUD wird mitverschoben, Ränder).
+- **Windows 10/11 x64 only** — Admin-Rechte für DLL Injection nötig.
+- **AMD/NVIDIA/Intel GPUs** mit DX11/Vulkan Support.
 
-D3D11-Renderpfad: Kopiert den Backbuffer (inkl. MSAA-Auflösung und HDR-Beachtung) in eine DEFAULT-Textur mit SRV, sichert/wiederherstellt den Pipeline-State, hookt Present1 und ResizeBuffers und führt einen auflösungsnormierten UV-Shift-Shader mit Clamp, Mirror und FadeToBlack aus.
+## 🏗️ Architektur
 
-Kontrollierter Lifecycle: Start per CREATE_SUSPENDED + LoadLibrary ohne Lock-Aufräumarbeiten in DllMain, Auto-Pause bei sichtbarem Cursor oder Fokusverlust sowie ein JSON-Lines-Undo-/Safety-Log unter G:\KI Projekte\Local Projekt\OpenWarp Late-Warp\temp\logs.
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    OpenWarp.UI (VB.NET)                     │
+│  • Profil-Verwaltung (JSON)                                 │
+│  • Live Telemetrie (Shared Memory)                          │
+│  • Spiel starten mit DLL Injection                          │
+│  • Dark Theme, DPI-aware WinForms                           │
+└─────────────────────┬───────────────────────────────────────┘
+                      │ MemoryMappedFile
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│              OpenWarp.D3D11.dll (C++20, x64)                │
+│  • MinHook: IDXGISwapChain::Present VTable Hook             │
+│  • Raw Input Tracker (WM_INPUT + QPC)                       │
+│  • HLSL Fullscreen Triangle Warp Shader                     │
+│  • Edge Modes: Clamp / Mirror / FadeToBlack                 │
+└─────────────────────────────────────────────────────────────┘
 
-Test-First-Vorgehen: Zuerst eine eigene D3D11-Testszene mit Maus-Kamera und FPS-Limit verifizieren; ein Vulkan-Implicit-Layer (inkl. AMD-gerechter Barrieren/Layout-Transitions) folgt erst als späterer Schritt.
+Zukünftig:
+┌─────────────────────────────────────────────────────────────┐
+│           OpenWarp.Vulkan.dll (Vulkan Implicit Layer)       │
+│  • vkQueuePresentKHR Hook                                   │
+│  • Compute/Graphics Shader Warp                             │
+└─────────────────────────────────────────────────────────────┘
+```
 
-Grenzen & Einsatzbereich
-Kein Ersatz für natives Frame Warp: Ohne Depth-Buffer, Motion-Vektoren und getrennte UI-Pässe verschiebt Stufe 1 das gesamte Bild inklusive HUD und Fadenkreuz und erzeugt bei schnellen Schwenks Rand- oder Disocclusion-Artefakte.
+## 📁 Projektstruktur
 
-========
-EN
-========
+```
+OpenWarp Late-Warp/
+├── OpenWarp.sln                    # VS 2022 Solution
+├── src/
+│   ├── OpenWarp.Core/              # Shared Header (OpenWarpShared.h)
+│   ├── OpenWarp.D3D11/             # D3D11 Hook DLL
+│   ├── OpenWarp.Vulkan/            # Vulkan Layer (Stub)
+│   └── OpenWarp.UI/                # VB.NET WinForms App
+├── temp/                           # NUR HIER Temp-Dateien! (kein %TEMP%)
+│   ├── build/                      # Build Output (x64/Debug|Release)
+│   ├── logs/                       # Runtime Logs
+│   └── shaders/                    # Shader Cache
+├── BUILD.md                        # Detaillierte Build-Anleitung
+└── README.md
+```
 
+## 🚀 Quick Start
 
-OpenWarp Late-Warp is an experimental, free, open-source Windows tool designed for select offline single-player games. It implements the principle of "late-stage reprojection"—inspired by NVIDIA’s Frame Warp/Reflex 2—as a 2D post-processing technique that functions without requiring access to the game engine. Immediately before the final frame output (via `Present1` or `ResizeBuffers`), the tool processes current mouse movement—captured by an external helper process—and uses a GPU shader to shift the rendered frame in the direction opposite to the movement, thereby subjectively reducing perceived camera lag.
+### Voraussetzungen
+- Visual Studio 2022 mit **C++ Desktop** + **.NET 9 Desktop** Workloads
+- Windows 10/11 x64, Admin-Rechte
 
-Architecture & Core Components: A hybrid design—control, profiles, and calibration are handled via a VB.NET GUI (.NET 10 WinForms), while hooks, shaders, and timing logic are implemented in lightweight C++20 (MSVC x64), ensuring no garbage collection (GC) stutter within the render path.
+### Build (Release x64)
+```cmd
+# Developer Command Prompt for VS 2022 (x64) als Admin öffnen
+cd G:\KI Projekte\Local Projekt\OpenWarp Late-Warp
+msbuild OpenWarp.sln /p:Configuration=Release /p:Platform=x64 /m
+```
 
-Externalized Raw Input: A separate helper process (`OpenWarp.InputHelper.exe`) captures input using `RIDEV_INPUTSINK` on a thread with `THREAD_PRIORITY_TIME_CRITICAL` priority, writing QPC-timestamped deltas into a shared-memory ring buffer.
+### Testen
+1. `temp\build\Release\OpenWarp.UI\OpenWarp.UI.exe` starten (Admin)
+2. Profil anlegen: Spielname, Exe-Pfad, API=D3D11
+3. Sensitivität ~0.1, Max Shift 64px, Edge=Clamp, Hotkey=F8
+4. "Profil speichern" → "Spiel starten (Injection)"
+5. Im Spiel: **F8** toggelt Warp, Maus bewegen → Bild "nachziehen"
 
-Binary-Safe IPC Channel: Utilizes shared memory protected by a seqlock, featuring natural alignment, a version field, a `FrameId`, and `static_assert` checks for `sizeof` and `offsetof` to ensure data integrity.
+## ⌨️ Konfiguration (pro Profil)
 
-D3D11 Render Path: Copies the back buffer (including MSAA resolution and HDR handling) into a `DEFAULT` texture with an SRV (Shader Resource View). It saves and restores the pipeline state, hooks `Present1` and `ResizeBuffers`, and executes a resolution-normalized UV-shift shader—supporting clamp, mirror, and "fade-to-black" modes. Controlled Lifecycle: Initiated via `CREATE_SUSPENDED` + `LoadLibrary` (ensuring no lock-cleanup operations occur within `DllMain`). Includes automatic pausing when the cursor becomes visible or focus is lost, as well as a JSON-Lines-formatted undo/safety log located at `G:\KI Projekte\Local Projekt\OpenWarp Late-Warp\temp\logs`.
+| Parameter | Default | Beschreibung |
+|-----------|---------|--------------|
+| `MouseSensitivityScaleX/Y` | 0.1 | Pixel-Shift pro Raw-Input-Count |
+| `MaxShiftPixelsX/Y` | 64 | Hard-Clamp gegen Artefakte bei Flicks |
+| `EdgeMode` | Clamp | `Clamp` \| `Mirror` \| `FadeToBlack` |
+| `InvertY` | false | Y-Achse invertieren falls nötig |
+| `ToggleHotkey` | F8 | Nur F1-F24 unterstützt |
 
-Test-First Approach: Verification begins with a custom D3D11 test scene featuring a mouse-controlled camera and an FPS cap; a Vulkan implicit layer (incorporating AMD-compatible barriers and layout transitions) will be implemented in a subsequent phase.
+## 📊 Telemetrie (Live in UI)
 
-Limitations & Scope: Not a replacement for native frame warping. Lacking depth buffers, motion vectors, and separate UI passes, "Stage 1" shifts the entire image—including the HUD and crosshair—which may result in edge artifacts or disocclusion issues during rapid camera movements.
+- **Raw Delta X/Y** — Roh-Maus-Counts seit letztem Frame
+- **Applied Shift X/Y** — Berechneter Pixel-Shift (skaliert + geclamp)
+- **Frametime** — ms/Frame (Ziel < 16.67ms @ 60Hz)
+- **Warp Time** — GPU-Zeit für Warp-Draw (Ziel < 0.5ms)
+- **Hook State** — Unhooked / Hooking / Hooked / HookFailed
+- **Frame Counter** — Monoton steigend
 
-Not an FPS booster or input-latency reducer: Primarily designed to improve the perceived fluidity of camera rotation, assuming a solid baseline frame rate; it does not enhance simulation performance or reduce latency for shooting/clicking actions.
+## 🔧 Bekannte Limitierungen (Schritt 1)
 
-Strictly for offline single-player use: Includes checks against a blocklist/warning system for anti-cheat modules. For titles such as *GTA V Legacy*, use only in Story Mode with BattlEye disabled and no connection to online services.
+- **Ganzes Bild wird verschoben** (HUD, UI, Menüs mit)
+- **Kein 3D Reprojection** — keine Motion Vectors, kein Depth Buffer Access
+- **Rand-Artefakte** — Clamp/Mirror/Fade sind Workarounds
+- **Raw Input global** — nicht nur im Spiel-Fokus (Input Sink)
+- **Nur D3D11** — Vulkan Layer ist Stub
 
-Kein FPS-Booster und kein Klick-Beschleuniger: Verbessert primär die wahrgenommene Kameradrehung bei bereits ordentlicher Basis-Framerate, nicht Simulation oder Schuss-/Klicklatenz.
+## 🗺️ Roadmap
 
-Strikt Offline-Singleplayer: Enthält Blocklist-/Warnprüfungen gegen Anti-Cheat-Module; bei Titeln wie GTA V Legacy nur im Story-Modus mit deaktiviertem BattlEye und ohne Online-Kontakt einsetzen.
+- [x] **Schritt 1**: Projekt-Skeleton, Shared Memory, D3D11 Hook, UI, Build-System
+- [ ] **Schritt 2**: D3D11 Raw Input + Warp Shader voll funktionsfähig machen
+- [ ] **Schritt 3**: Vulkan Implicit Layer implementieren
+- [ ] **Schritt 4**: HUD/UI Separation (Heuristik oder Engine-spezifisch)
+- [ ] **Schritt 5**: Motion Vector Support für echte 3D Reprojection
+
+## 📜 Lizenz
+
+MIT License — Open Source, kostenlos.
+**Nur für Offline-Singleplayer-Spiele.** Keine Anti-Cheat-Bypasses.
+
+## 🤝 Contributing
+
+Issues & PRs welcome. Bitte:
+1. Nur Offline-Spiele testen
+2. Keine Anti-Cheat-Umgehungen
+3. Clean Code, C++20 / VB.NET .NET 9
+4. Temp-Dateien **nur** in `temp/`
+
+---
+
+**OpenWarp** — Because latency matters. ⚡
